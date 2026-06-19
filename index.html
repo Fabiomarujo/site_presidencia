@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for_code - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #f0f2f5; display: flex; height: 100vh; justify-content: center; align-items: center; padding: 20px; }
+        .login-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { margin-bottom: 20px; color: #1a1a1a; text-transform: uppercase; letter-spacing: 1px; font-size: 1.5rem; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background: #0056b3; border: none; color: white; border-radius: 4px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #004085; }
+        .error { color: red; font-size: 0.9rem; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Acesso for_code</h2>
+        <input type="text" id="usuario" placeholder="Usuário">
+        <input type="password" id="senha" placeholder="Senha">
+        <button onclick="realizarLogin()">Entrar</button>
+        <p class="error" id="erroMsg">Usuário ou senha incorretos!</p>
+    </div>
+
+    <script>
+        const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbyIGeW1eRM6XepxNW-heSEayUOQRoL4uDnmMiwb2RH8458QyNhTtUfAAY6e4SL8UXQ-/exec";
+
+        async function realizarLogin() {
+            const usuario = document.getElementById('usuario').value;
+            const senha = document.getElementById('senha').value;
+            const erroMsg = document.getElementById('erroMsg');
+            erroMsg.style.display = 'none';
+
+            if(!usuario || !senha) { alert("Preencha todos os campos!"); return; }
+
+            try {
+                const response = await fetch(URL_WEB_APP, {
+                    method: 'POST',
+                    body: JSON.stringify({ acao: "login", usuario: usuario, senha: senha })
+                });
+                const resultado = await response.json();
+                if (resultado.success) {
+                    localStorage.setItem('logado', 'true');
+                    window.location.href = "home.html";
+                } else {
+                    erroMsg.style.display = 'block';
+                }
+            } catch (e) {
+                alert("Erro ao conectar à API Google!");
+            }
+        }
+    </script>
+</body>
+</html>
+

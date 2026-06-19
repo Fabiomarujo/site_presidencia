@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for_code - Curso</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #f4f6f9; color: #333; }
+        .header-sistema {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos') no-repeat center center/cover;
+            color: white; padding: 40px 20px; text-align: center;
+        }
+        .header-sistema h1 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
+        .header-sistema .sub-tag { font-size: 1rem; color: #ddd; text-align: right; max-width: 1200px; margin: 0 auto; display: block; font-family: monospace; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .btn-nav { display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; font-weight: bold; }
+        .painel-acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 15px; color: #1a1a1a; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        label { font-weight: bold; font-size: 0.9rem; color: #555; display: block; margin-top: 10px; }
+        input { width: 100%; padding: 10px; margin: 5px 0 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.95rem; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 5px; background: #28a745; color: white; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #218838; }
+        .resultado-link { margin-top: 15px; padding: 15px; background: #e2f0d9; border-radius: 5px; display: none; align-items: center; justify-content: space-between; border: 1px solid #b5d99c; }
+        .resultado-link span { word-break: break-all; font-size: 0.9rem; color: #385723; font-weight: bold; }
+        .copy-btn { background: none; color: #28a745; width: auto; padding: 5px 10px; font-size: 1.2rem; border: none; cursor: pointer; }
+        .autocrat-section { margin-top: 30px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .autoclass-header { background: #343a40; color: white; padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .autoclass-content { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #fafafa; }
+        .autoclass-content ol { padding: 20px; list-style-position: inside; }
+        .autoclass-content li { margin-bottom: 12px; line-height: 1.5; }
+        @media (max-width: 480px) { .header-sistema h1 { font-size: 1.6rem; } .header-sistema .sub-tag { text-align: center; } }
+    </style>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('logado') !== 'true') window.location.href = "index.html";
+    </script>
+    <header class="header-sistema">
+        <h1>CURSO</h1>
+        <span class="sub-tag">for_code</span>
+    </header>
+    <div class="container">
+        <a href="home.html" class="btn-nav"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        <div class="painel-acoes">
+            <div class="card">
+                <h3><i class="fa-solid fa-file-excel" style="color: #28a745;"></i> Criar Nova Planilha</h3>
+                <label>Nome do Arquivo:</label>
+                <input type="text" id="nomePlanilha" placeholder="Ex: engenharia_2026">
+                <button onclick="criarPlanilha()">Gerar Planilha no Drive</button>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-wpforms" style="color: #4285f4;"></i> Criar Curso Form</h3>
+                <label>Nome do Curso:</label>
+                <input type="text" id="nomeCursoForm" placeholder="Ex: Python Avançado">
+                <label>Opções de Curso (separadas por vírgula):</label>
+                <input type="text" id="opCurso" value="Python, Web, Design">
+                <label>Opções de Turma (separadas por vírgula):</label>
+                <input type="text" id="opTurma" value="Turma A, Turma B">
+                <label>Opções de Período (separadas por vírgula):</label>
+                <input type="text" id="opPeriodo" value="Manhã, Noite">
+                <label>Opções de Carga Horária (separadas por vírgula):</label>
+                <input type="text" id="opCarga" value="20h, 40h, 60h">
+                <button onclick="criarCursoForm()">Criar Formulário Google</button>
+                <div class="resultado-link" id="boxLink">
+                    <span id="linkGerado">...</span>
+                    <button class="copy-btn" onclick="copiarLink()"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="autocrat-section">
+            <div class="autoclass-header" onclick="toggleAutocrat()">
+                <span><i class="fa-solid fa-gear"></i> Submenu: Como Configurar o Certificado (AutoCrat)</span>
+                <i class="fa-solid fa-chevron-down" id="setaAutocrat"></i>
+            </div>
+            <div class="autoclass-content" id="conteudoAutocrat">
+                <ol>
+                    <li>Acesse a planilha criada no seu Google Drive.</li>
+                    <li>Instale a extensão <b>AutoCrat</b> através do menu de complementos da planilha.</li>
+                    <li>Monte um layout de certificado no Google Slides com as tags exatas: <code>&lt;&lt;Nome Completo&gt;&gt;</code>, <code>&lt;&lt;Curso&gt;&gt;</code> e <code>&lt;&lt;Carga Horária&gt;&gt;</code>.</li>
+                    <li>Configure o Job no AutoCrat para rodar via <b>Form Trigger</b>. Ele salvará automaticamente o PDF gerado e o link na coluna <code>Certificado</code>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <script>
+        const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbyIGeW1eRM6XepxNW-heSEayUOQRoL4uDnmMiwb2RH8458QyNhTtUfAAY6e4SL8UXQ-/exec";
+
+        function toggleAutocrat() {
+            const content = document.getElementById('conteudoAutocrat');
+            content.style.maxHeight = (content.style.maxHeight && content.style.maxHeight !== "0px") ? "0px" : content.scrollHeight + "px";
+        }
+        async function criarPlanilha() {
+            const nome = document.getElementById('nomePlanilha').value;
+            if(!nome) return alert('Insira o nome!');
+            const res = await fetch(URL_WEB_APP, { method:'POST', body:JSON.stringify({acao:"criar_planilha", nome}) });
+            const d = await res.json();
+            if(d.success) alert('Planilha criada com sucesso! URL: ' + d.url);
+        }
+        async function criarCursoForm() {
+            const nome = document.getElementById('nomeCursoForm').value;
+            if(!nome) return alert('Insira o nome do curso!');
+            const payload = {
+                acao: "criar_formulario", nome_curso: nome,
+                opcoes_curso: document.getElementById('opCurso').value.split(','),
+                opcoes_turma: document.getElementById('opTurma').value.split(','),
+                opcoes_periodo: document.getElementById('opPeriodo').value.split(','),
+                opcoes_carga: document.getElementById('opCarga').value.split(',')
+            };
+            const res = await fetch(URL_WEB_APP, { method:'POST', body:JSON.stringify(payload) });
+            const d = await res.json();
+            if(d.success) {
+                alert('Formulário Criado com Sucesso!');
+                document.getElementById('linkGerado').innerText = d.url_formulario;
+                document.getElementById('boxLink').style.display = 'flex';
+            }
+        }
+        function copiarLink() {
+            navigator.clipboard.writeText(document.getElementById('linkGerado').innerText);
+            alert('Link copiado!');
+        }
+    </script>
+</body>
+</html>

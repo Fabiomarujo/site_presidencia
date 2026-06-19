@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for_code - Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #f4f6f9; }
+        .header-sistema {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos') no-repeat center center/cover;
+            color: white; padding: 60px 20px; text-align: center;
+        }
+        .header-sistema h1 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
+        .header-sistema .sub-tag { font-size: 1.1rem; color: #ddd; text-align: right; max-width: 1200px; margin: 10px auto 0; display: block; font-family: monospace; }
+        .container { max-width: 800px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px; }
+        .btn-menu { padding: 25px; background: #007bff; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1.2rem; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-transform: uppercase; }
+        .btn-menu:hover { background: #0056b3; transform: translateY(-2px); }
+        .logout { display: inline-block; margin-top: 40px; color: #dc3545; text-decoration: none; font-weight: bold; }
+        @media (max-width: 480px) { .header-sistema h1 { font-size: 1.6rem; } .header-sistema .sub-tag { text-align: center; } }
+    </style>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('logado') !== 'true') window.location.href = "index.html";
+    </script>
+    <header class="header-sistema">
+        <h1>Diretoria de Presidência</h1>
+        <span class="sub-tag">for_code</span>
+    </header>
+    <div class="container">
+        <div class="menu-grid">
+            <a href="curso.html" class="btn-menu">Curso</a>
+            <a href="adm.html" class="btn-menu">Administrativo</a>
+            <a href="certificado.html" class="btn-menu">Certificado</a>
+        </div>
+        <a href="#" onclick="localStorage.clear(); window.location.href='index.html';" class="logout">Sair do Sistema</a>
+    </div>
+</body>
+</html>
